@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PMT Tools - Your one-stop workspace for project tools, quick access, notes, and reminders">
+    <title>PMT Tools - Dashboard</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="assets/logo.png" type="image/png">
+</head>
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar">
+        <!-- Left: Logo -->
+        <div class="nav-left">
+            <img src="assets/logo.png" alt="PMT" class="nav-logo">
+            <div class="nav-brand">PMT <span>Tools</span></div>
+        </div>
+
+        <!-- Center: Search -->
+        <div class="nav-center">
+            <div class="search-wrapper">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" class="search-input" id="globalSearch" placeholder="Search Abstract ID, tools, links..." autocomplete="off">
+                <button class="search-clear-btn hidden" id="searchClearBtn" title="Clear search">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+                <div class="search-dropdown hidden" id="searchDropdown"></div>
+            </div>
+        </div>
+
+        <!-- Right: Actions -->
+        <div class="nav-right">
+            <!-- Dark Mode Toggle -->
+            <button class="nav-icon-btn" id="darkModeToggle" title="Toggle dark mode">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+                </svg>
+            </button>
+
+            <!-- Notifications -->
+            <button class="nav-icon-btn" id="notifBtn" onclick="Notifications.toggle()" title="Notifications">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                    <path d="M13.73 21a2 2 0 01-3.46 0"/>
+                </svg>
+                <span class="notification-badge hidden" id="notifBadge">0</span>
+            </button>
+
+            <!-- Profile -->
+            <div class="nav-profile" id="profileBtn">
+                <div class="nav-avatar" id="navAvatar">U</div>
+                <div class="nav-user-info">
+                    <span class="nav-username" id="navUsername">User</span>
+                    <span class="nav-useremail" id="navEmail">user@pmttools.com</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Dropdown -->
+    <div class="profile-dropdown" id="profileDropdown">
+        <div class="profile-dropdown-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+            </svg>
+            <span>Profile</span>
+        </div>
+        <div class="profile-dropdown-item">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+            </svg>
+            <span>Settings</span>
+        </div>
+        <div class="profile-dropdown-item" onclick="Auth.logout()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                <polyline points="16 17 21 12 16 7"/>
+                <line x1="21" y1="12" x2="9" y2="12"/>
+            </svg>
+            <span>Sign Out</span>
+        </div>
+    </div>
+
+    <!-- Notification Panel -->
+    <div class="notification-panel" id="notificationPanel">
+        <div class="notification-panel-header">
+            <h3>Notifications</h3>
+            <button class="notification-clear-btn" onclick="Notifications.clearAll()">Clear all</button>
+        </div>
+        <div class="notification-list" id="notificationList"></div>
+    </div>
+
+    <!-- ===== DASHBOARD ===== -->
+    <div class="dashboard">
+        <!-- Hero Banner -->
+        <div class="hero-banner">
+            <div class="hero-content hero-default" id="heroContent">
+                <h1 class="hero-title">Welcome to PMT Tools</h1>
+                <p class="hero-tagline">Your one-stop workspace for project tools, quick access, notes, and reminders</p>
+                <p class="hero-desc">Quickly access the tools your team needs, save personal links, manage reminders, and boost your productivity — all from one centralized hub.</p>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs-container">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="quickLinksPanel">
+                    <span>⚡</span> Quick Links
+                </button>
+                <button class="tab-btn" data-tab="myLinksPanel">
+                    <span>🔗</span> My Links
+                </button>
+                <button class="tab-btn" data-tab="notesRemindersPanel">
+                    <span>📝</span> Notes & Reminders
+                </button>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Quick Links Panel -->
+            <div id="quickLinksPanel" class="tab-panel active">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Quick Links</h2>
+                        <p class="section-subtitle">Admin-managed tools and platforms</p>
+                    </div>
+                </div>
+                <div class="quick-links-grid" id="quickLinksGrid"></div>
+            </div>
+
+            <!-- My Links Panel -->
+            <div id="myLinksPanel" class="tab-panel">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">My Links</h2>
+                        <p class="section-subtitle">Your personal bookmarks and shortcuts</p>
+                    </div>
+                    <button class="btn-primary" onclick="MyLinks.openAdd()">
+                        <span>+</span> Add Link
+                    </button>
+                </div>
+                <div id="myLinksContainer"></div>
+            </div>
+
+            <!-- Notes & Reminders Panel -->
+            <div id="notesRemindersPanel" class="tab-panel">
+                <div class="notes-reminders-layout">
+                    <!-- Notes Section -->
+                    <div class="section-panel">
+                        <div class="panel-header">
+                            <h3 class="panel-title">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+                                    <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                                </svg>
+                                Notes
+                            </h3>
+                            <button class="btn-primary" onclick="Notes.openAdd()">+ New Note</button>
+                        </div>
+                        <div class="notes-list" id="notesListContainer"></div>
+                    </div>
+
+                    <!-- Reminders Section -->
+                    <div class="section-panel">
+                        <div class="panel-header">
+                            <h3 class="panel-title">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M12 8v4l3 3"/>
+                                    <circle cx="12" cy="12" r="10"/>
+                                </svg>
+                                Reminders
+                            </h3>
+                            <button class="btn-primary" onclick="Reminders.openAdd()">+ New Reminder</button>
+                        </div>
+                        <div class="reminders-list" id="remindersListContainer"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== MODALS ===== -->
+
+    <!-- Link Modal -->
+    <div class="modal-overlay" id="linkModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="linkModalTitle">Add New Link</h3>
+                <button class="modal-close" onclick="document.getElementById('linkModal').classList.remove('active')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="linkIdInput">
+                <div class="form-group">
+                    <label for="linkNameInput">Link Name</label>
+                    <input type="text" id="linkNameInput" placeholder="e.g. Project Dashboard">
+                </div>
+                <div class="form-group">
+                    <label for="linkUrlInput">URL</label>
+                    <input type="url" id="linkUrlInput" placeholder="e.g. https://example.com">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="document.getElementById('linkModal').classList.remove('active')">Cancel</button>
+                <button class="btn-primary" id="linkSaveBtn">Save Link</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Note Modal -->
+    <div class="modal-overlay" id="noteModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="noteModalTitle">New Note</h3>
+                <button class="modal-close" onclick="document.getElementById('noteModal').classList.remove('active')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="noteIdInput">
+                <div class="form-group">
+                    <label for="noteTextInput">Note</label>
+                    <textarea id="noteTextInput" rows="6" placeholder="Write your note here..."></textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="document.getElementById('noteModal').classList.remove('active')">Cancel</button>
+                <button class="btn-primary" id="noteSaveBtn">Save Note</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Reminder Modal -->
+    <div class="modal-overlay" id="reminderModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="reminderModalTitle">New Reminder</h3>
+                <button class="modal-close" onclick="document.getElementById('reminderModal').classList.remove('active')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="reminderTitleInput">Title</label>
+                    <input type="text" id="reminderTitleInput" placeholder="e.g. Sprint Review Meeting">
+                </div>
+                <div class="form-group">
+                    <label for="reminderDescInput">Description (optional)</label>
+                    <textarea id="reminderDescInput" rows="3" placeholder="Add details..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="reminderDateInput">Date</label>
+                    <input type="date" id="reminderDateInput">
+                </div>
+                <div class="form-group">
+                    <label for="reminderTimeInput">Time</label>
+                    <input type="time" id="reminderTimeInput">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="document.getElementById('reminderModal').classList.remove('active')">Cancel</button>
+                <button class="btn-primary" id="reminderSaveBtn">Save Reminder</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== AI FLOATING BUTTON ===== -->
+    <a href="https://chat.openai.com" target="_blank" rel="noopener noreferrer" class="ai-fab" title="Ask AI Assistant">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2a4 4 0 014 4v1a1 1 0 001 1h1a4 4 0 010 8h-1a1 1 0 00-1 1v1a4 4 0 01-8 0v-1a1 1 0 00-1-1H6a4 4 0 010-8h1a1 1 0 001-1V6a4 4 0 014-4z"/>
+            <circle cx="9" cy="12" r="1" fill="currentColor"/>
+            <circle cx="15" cy="12" r="1" fill="currentColor"/>
+        </svg>
+        PMT AI
+    </a>
+
+    <!-- Scripts -->
+    <script src="js/auth.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/mockdata.js"></script>
+    <script src="js/abstractSearch.js"></script>
+    <script src="js/heroManager.js"></script>
+    <script src="js/quicklinks.js"></script>
+    <script src="js/mylinks.js"></script>
+    <script src="js/notes.js"></script>
+    <script src="js/reminders.js"></script>
+    <script src="js/notifications.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
